@@ -1,0 +1,77 @@
+import com.petebevin.markdown.MarkdownProcessor
+import org.xhtmlrenderer.pdf.ITextRenderer
+import org.ccil.cowan.tagsoup.Parser
+import org.apache.xalan.xsltc.trax.SAX2DOM
+import org.xml.sax.InputSource
+
+buildscript{
+    repositories {
+        mavenCentral() // i.e. http://repo1.maven.org/maven2
+        maven { url "https://oss.sonatype.org/content/groups/scala-tools" }
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/org/markdownj/markdownj" }
+        maven { url "http://download.java.net/maven/2/" }
+    }
+
+    dependencies {
+        classpath "org.markdownj:markdownj:0.3.0-1.0.2b4"
+        classpath "org.ccil.cowan.tagsoup:tagsoup:1.2"
+        classpath "org.xhtmlrenderer:core-renderer:R8"
+        classpath "xalan:xalan:2.7.1"
+    }
+}
+
+task run <<{
+    def slashChar = '/';
+    if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+        slashChar = '\\';
+    }
+    def workingPath = new File("").absolutePath
+    println "Working path = " + workingPath
+
+    def outputFolder = new File(workingPath + slashChar + 'docgen')
+    if (!outputFolder.exists()) {
+        outputFolder.mkdirs()
+        println "Created output directory " + outputFolder
+    }
+    else {
+        println "Output directory is " + outputFolder
+    }
+    def outputPath = outputFolder.absolutePath + slashChar
+
+    def files = []
+    fileTree(workingPath).visit { FileVisitDetails details -> files << details.file.path }
+
+    for (file in files) {
+        if (!file.endsWith(".md")) continue
+
+        // Build target file names
+        def originalFileName = file.substring(workingPath.length() + 1)
+        def plainFileName = originalFileName.substring(0, originalFileName.length() - 3)
+        def pdfFileName = plainFileName + ".pdf"
+        def textFileName = plainFileName + ".txt"
+        println "Converting " + originalFileName + " to " + pdfFileName
+
+        // Convert from markdown to html
+        def mp = new MarkdownProcessor()
+        def html = "<html><head><style>body{font-family: Arial, Helvetica, sans-serif;}</style></head><body>${mp.markdown((new File(file).text))}<br /><br /><span style=\"font-size: 8pt\">Document published on " + (new Date()).format('MM/dd/yyyy h:mm a z') + "</span></body></html>"
+        html = html.replaceAll('\\[\\[img' + slashChar, '<img src="img' + slashChar)
+        html = html.replaceAll('\\]\\]', '" />')
+
+        // Enable the next two lines to create a text file with the converted HTML
+        //def f1 = new File(outputPath + textFileName)
+        //f1.text = html  
+
+        // Convert from html to w3c document
+        def parser = new Parser()
+        def sax2dom = new SAX2DOM()
+        parser.setContentHandler(sax2dom);
+        parser.setFeature(Parser.namespacesFeature, false);
+        parser.parse(new InputSource(new ByteArrayInputStream(html.getBytes())));
+
+        // Use Document to create pdf
+        ITextRenderer renderer = new ITextRenderer();
+        renderer.setDocument(sax2dom.getDOM(), null);
+        renderer.layout();
+        renderer.createPDF((new File(outputPath + pdfFileName).newOutputStream()))
+    }
+}
