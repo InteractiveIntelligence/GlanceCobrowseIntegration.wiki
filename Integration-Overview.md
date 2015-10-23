@@ -1,3 +1,15 @@
+# Table of Contents
+* [Integration Overview](#integration-overview)
+  * [Description](#description)
+  * [Customer Experience](#customer-experience)
+    * [Web Chat](#web-chat)
+    * [All Other Media Types](#all-other-media-types)
+  * [Agent Experience](#agent-experience)
+    * [Interaction With a Glance Session Key](#interaction-with-a-glance-session-key)
+    * [Interaction Without a Glance Session Key](#interaction-without-a-glance-session-key)
+* [Customer Requirements](#customer-requirements)
+* [Agent Requirements](#agent-requirements)
+
 # Integration Overview
 
 ## Description

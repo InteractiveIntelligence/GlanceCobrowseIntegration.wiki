@@ -1,3 +1,13 @@
+# Table of Contents
+* [Overview](#overview)
+* [Code Overview](#code-overview)
+  * [chathost.html](#chathosthtml)
+    * [Overview](#overview-1)
+    * [Populating Links](#populating-links)
+    * [Initiating Glance Cobrowse Sessions](#initiating-glance-cobrowse-sessions)
+    * [Sending a Link to Chat](#sending-a-link-to-chat)
+  * [config.js](#configjs)
+
 # Overview
 
 The integration comes with an example of how to integrate Glance Cobrowse into your web chat interface. This example uses the ININ Web Chat example _Bypass Login Form_.
