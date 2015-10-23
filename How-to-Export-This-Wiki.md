@@ -4,6 +4,7 @@ To provide a simple process to generate portable documentation.
 # Prerequisites
 * [Gradle](https://gradle.org/)
   * (option) Install via Homebrew: `brew install gradle`
+  * (option) Download installer from site and install manually
 
 # Build Instructions
 1. Open the Windows Command Prompt or OSX Terminal
