@@ -22,8 +22,10 @@ buildscript{
 
 task run <<{
     def slashChar = '/';
+    def imgSlashChar = '/'
     if (System.getProperty('os.name').toLowerCase().contains('windows')) {
         slashChar = '\\';
+        imgSlashChar = '\\\\'
     }
     def workingPath = new File("").absolutePath
     println "Working path = " + workingPath
@@ -54,7 +56,7 @@ task run <<{
         // Convert from markdown to html
         def mp = new MarkdownProcessor()
         def html = "<html><head><style>body{font-family: Arial, Helvetica, sans-serif;}</style></head><body>${mp.markdown((new File(file).text))}<br /><br /><span style=\"font-size: 8pt\">Document published on " + (new Date()).format('MM/dd/yyyy h:mm a z') + "</span></body></html>"
-        html = html.replaceAll('\\[\\[img' + slashChar, '<img src="img' + slashChar)
+        html = html.replaceAll('\\[\\[img/', '<img src="img' + imgSlashChar)
         html = html.replaceAll('\\]\\]', '" />')
 
         // Enable the next two lines to create a text file with the converted HTML
