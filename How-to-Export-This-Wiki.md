@@ -2,10 +2,11 @@
 To provide a simple process to generate portable documentation.
 
 # Prerequisites
-* [Gradle](https://gradle.org/) (using 2.2.1 at the time of this writing, 1/26/15)
+* [Gradle](https://gradle.org/)
+  * (option) Install via Homebrew: `brew install gradle`
 
 # Build Instructions
-1. Open the Windows command prompt
+1. Open the Windows Command Prompt or OSX Terminal
 2. Set your working directory to the main folder for the wiki's repo
 3. Execute the command _gradle run_ to execute the _run_ task in build.gradle. This will compile the markdown files and generate the PDFs.
 
