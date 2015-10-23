@@ -1,3 +1,7 @@
+# Table of Contents
+* [Installation](#installation)
+* [Configuration](#configuration)
+
 #Installation
 
 1. Run _GlanceClientButtonInstaller_X.X.X.X.msi_
