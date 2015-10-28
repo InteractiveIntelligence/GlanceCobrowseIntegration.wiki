@@ -2,6 +2,8 @@
 
 [Integration Overview](https://github.com/InteractiveIntelligence/GlanceCobrowseIntegration/wiki/Integration-Overview) [![Download PDF](wiki/img/pdficon_small.png)](docgen/Integration-Overview.pdf)
 
+[Demo Video on Youtube](https://www.youtube.com/watch?v=izPlJDbFme8)
+
 # For Users
 
 [Addin User Guide](https://github.com/InteractiveIntelligence/GlanceCobrowseIntegration/wiki/Addin-User-Guide) [![Download PDF](wiki/img/pdficon_small.png)](docgen/Addin-User-Guide.pdf)
